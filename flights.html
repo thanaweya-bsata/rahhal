@@ -27,6 +27,13 @@
     </nav>
     <a class="btn" href="hotels.html">ابحث عن فندق</a>
   </div>
+  <div class="bar" style="padding-top:0">
+    <form onsubmit="return siteSearch(event)" style="display:flex;gap:8px;flex:1;align-items:center">
+      <input id="search-in" type="text" placeholder="دوّر على وجهة: دبي، اسطنبول، باريس…" aria-label="ابحث عن وجهة" style="flex:1;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" autocomplete="off">
+      <button type="submit" style="padding:9px 14px;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer">دوّر</button>
+    </form>
+    <span id="search-hint" class="small" style="color:#b91c1c"></span>
+  </div>
 </header>
 
 <main>
@@ -73,6 +80,106 @@
   <div class="faq"><details><summary>أحجز بدري قد إيه؟</summary><p>للرحلات الطويلة والموسم العالي، الحجز قبل ٦-٨ أسابيع غالبًا أرخص من آخر أسبوعين. مفيش قاعدة مضمونة، والمقارنة وقت الحجز هي اللي بتحكم.</p></details><details><summary>هل السعر بيشمل الشنطة؟</summary><p>مش دايمًا. كل تذكرة ليها وزن مسموح، والشنطة المسجلة ساعات بفلوس زيادة. راجع التفاصيل على موقع الحجز قبل الدفع.</p></details><details><summary>أقدر ألغي التذكرة؟</summary><p>حسب نوع التذكرة. التذاكر الأرخص غالبًا غير قابلة للإلغاء، وفيها رسوم تغيير. شروط الإلغاء بتظهر قبل الدفع على موقع الشريك.</p></details></div>
 </div>
 </main>
+
+
+<div class="wrap" id="site-tools">
+  <div class="module" id="qa-box">
+    <h3>اسأل عن حاجة في الموقع</h3>
+    <p>اكتب سؤالك بالعربي أو الإنجليزي، والمساعد بيجاوب من محتوى الصفحات دي بس.</p>
+    <form id="qa-form" onsubmit="return qaAsk(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <input id="qa-in" type="text" placeholder="مثال: الشنطة شاملة؟" style="flex:1 1 240px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" autocomplete="off">
+      <button type="submit" style="padding:11px 18px;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer">اسأل</button>
+    </form>
+    <div id="qa-out" aria-live="polite" style="margin-top:12px;font-size:15px;line-height:1.9"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var DEST=[["دبي","dubai","gulf.html"],["ابوظبي","abu dhabi","gulf.html"],["الرياض","riyadh","gulf.html"],["جدة","jeddah","gulf.html"],["اسطنبول","istanbul","turkey.html"],["انطاليا","antalya","turkey.html"],["طرابزون","trabzon","turkey.html"],["باريس","paris","europe.html"],["روما","rome","europe.html"],["اثينا","athens","europe.html"],["لندن","london","europe.html"],["بانكوك","bangkok","asia.html"],["كوالالمبور","kuala lumpur","asia.html"],["بالي","bali","asia.html"],["الخليج","gulf","gulf.html"],["تركيا","turkey","turkey.html"],["اوروبا","europe","europe.html"],["اسيا","asia","asia.html"],["فنادق","hotels","hotels.html"],["رحلات","flights","flights.html"]];
+  var KB=[
+    {k:["شنطة","شنطه","baggage","luggage","وزن"],a:"وزن الشنطة مش دايمًا شامل. أرخص تذكرة غالبًا من غير شنطة مسجلة، فلازم تقارن السعر بعد ما تضيف شنطة. راجع تفاصيل التذكرة قبل الدفع."},
+    {k:["الغاء","الغي","استرجاع","refund","cancel","تغيير"],a:"التذاكر الأرخص غالبًا غير قابلة للإلغاء أو التغيير. شروط الإلغاء بتظهر قبل الدفع على موقع الحجز، وفي تذاكر فيها رسوم تغيير."},
+    {k:["ترانزيت","transit","stop","stops","توقف"],a:"الترانزيت الطويل ممكن يوفّر في السعر، بس احسب وقت الانتظار وتكلفة قاعة الانتظار أو الفندق. الترانزيت القصير جدًا فيه خطر تفويت الرحلة التالية."},
+    {k:["امتي","بدري","مبكر","book early","وقت الحجز"],a:"للرحلات الطويلة والموسم العالي، الحجز قبل ٦-٨ أسابيع غالبًا أرخص من آخر أسبوعين. مفيش قاعدة مضمونة، والمقارنة وقت الحجز هي الحكم."},
+    {k:["فيزا","visa","تاشيرة","تأشيرة"],a:"الفيزا بتختلف حسب الجنسية والوجهة، والقواعد بتتغير. راجع سفارة أو موقع وزارة الخارجية للدولة اللي هتسافر لها قبل ما تحجز. الصفحة دي مش بديل عن المصدر الرسمي."},
+    {k:["ارخص","أرخص","cheap","موسم","season","وقت السفر"],a:"أرخص الأوقات عادةً بره المواسم والأعياد، وفي منتصف الأسبوع. الأسعار بتتغير يوميًا، فالمقارنة وقت الحجز أهم من أي قاعدة ثابتة."},
+    {k:["ضريبة","ضرايب","tax","رسوم","resort fee"],a:"في مدن كتير فيه ضريبة مدينة أو رسوم بتتحسب في الفندق نفسه ومش داخلة في السعر المعروض. راجع السعر النهائي في خطوة الدفع."},
+    {k:["بطاقة","دفع","payment","card","pay"],a:"معظم مواقع الحجز بتطلب بطاقة لضمان الحجز حتى لو الدفع في الفندق. إحنا مش بناخد أي بيانات دفع على الموقع ده."},
+    {k:["سعر","اسعار","أسعار","price","من فين الاسعار"],a:"الأسعار اللي بتشوفها جاية لايف من ودجت Kiwi.com على صفحة الرحلات، ومن Booking.com في فورم الفنادق. إحنا مش بنكتب أسعار بإيدينا."},
+    {k:["دولار","جنيه","تحويل","exchange","egp"],a:"أسعار الودجت بالدولار، وسطر سعر الصرف على صفحة الرحلات بيجيب سعر الدولار مقابل الجنيه لحظيًا من open.er-api.com. الرقم تقديري وممكن يختلف عن سعر البنك."},
+    {k:["مطار","airport","مطارين"],a:"مدن كتير ليها أكتر من مطار (لندن وإسطنبول مثلًا). المطار البعيد معناه مشوار وفلوس مواصلات، فقارن المطار قبل ما تختار الأرخص."},
+    {k:["فندق","hotel","فنادق"],a:"قبل ما تحجز فندق راجع: هل الضرايب والرسوم داخلة، سياسة الإلغاء بالتاريخ، موقع الفندق من المواصلات، وتقييمات آخر ٣ شهور. فورم البحث في صفحة الفنادق بيوديك لصفحة المدينة على Booking.com بتواريخك."}
+  ];
+  function norm(t){
+    return (t||"").toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+      .replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g," ").trim();
+  }
+  function lev(a,b){
+    if(Math.abs(a.length-b.length)>2) return 9;
+    var m=a.length,n=b.length,prev=[],cur=[],i,j;
+    for(j=0;j<=n;j++) prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur[0]=i;
+      for(j=1;j<=n;j++){
+        cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      }
+      prev=cur.slice();
+    }
+    return prev[n];
+  }
+  function findDest(q){
+    var nq=norm(q); if(!nq) return null;
+    for(var i=0;i<DEST.length;i++){
+      var ar=norm(DEST[i][0]), en=norm(DEST[i][1]);
+      if(nq===ar||nq===en||ar.indexOf(nq)===0||en.indexOf(nq)===0) return DEST[i];
+    }
+    for(var j=0;j<DEST.length;j++){
+      var a2=norm(DEST[j][0]), e2=norm(DEST[j][1]);
+      if((nq.length>3&&lev(nq,a2)<=2)||(nq.length>3&&lev(nq,e2)<=2)) return DEST[j];
+    }
+    return null;
+  }
+  window.siteSearch=function(e){
+    e.preventDefault();
+    var q=document.getElementById("search-in").value;
+    var d=findDest(q);
+    if(d){location.href=d[2];return false;}
+    var out=document.getElementById("search-hint");
+    if(out){out.textContent="مش لاقي الوجهة دي. جرّب: دبي، إسطنبول، باريس، بانكوك.";}
+    return false;
+  };
+  window.qaAsk=function(e){
+    e.preventDefault();
+    var q=document.getElementById("qa-in").value, out=document.getElementById("qa-out");
+    if(!q||!q.trim()){out.innerHTML="";return false;}
+    var nq=norm(q), best=null, bestScore=0;
+    for(var i=0;i<KB.length;i++){
+      var sc=0;
+      for(var k=0;k<KB[i].k.length;k++){
+        var kw=norm(KB[i].k[k]);
+        if(!kw) continue;
+        if(nq.indexOf(kw)>=0) sc+=kw.length;
+        else if(nq.length>3&&kw.length>3&&lev(nq,kw)<=1) sc+=2;
+      }
+      if(sc>bestScore){bestScore=sc;best=KB[i];}
+    }
+    var d=findDest(q);
+    var html="";
+    if(best&&bestScore>=2){
+      html="<p>"+best.a+"</p>";
+    } else if(d){
+      html='<p>لقيت صفحة الوجهة: <a href="'+d[2]+'">'+d[0]+'</a>.</p>';
+    } else {
+      html="<p>مش لاقي إجابة للسؤال ده في محتوى الموقع. جرّب تسأل عن: الشنطة، الإلغاء، الترانزيت، الفيزا، أسعار الصرف، أو الفنادق.</p>";
+    }
+    out.innerHTML=html;
+    return false;
+  };
+})();
+</script>
 
 <footer class="site">
   <div class="wrap">
