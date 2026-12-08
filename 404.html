@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الصفحة مش موجودة | رحّال</title>
-<meta name="description" content="الصفحة اللي بتدور عليها مش موجودة على رحّال.">
+<title>الصفحة مش موجودة | Page not found | رحّال</title>
+<meta name="description" content="الصفحة اللي بتدور عليها مش موجودة على رحّال. The page you are looking for is not on Rahhal.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://thanaweya-bsata.github.io/rahhal/">
+<link rel="alternate" hreflang="ar" href="https://thanaweya-bsata.github.io/rahhal/">
+<link rel="alternate" hreflang="en" href="https://thanaweya-bsata.github.io/rahhal/index-en.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="رحّال">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="الصفحة مش موجودة | رحّال">
-<meta property="og:description" content="الصفحة اللي بتدور عليها مش موجودة على رحّال.">
+<meta property="og:title" content="الصفحة مش موجودة | Page not found | رحّال">
+<meta property="og:description" content="الصفحة اللي بتدور عليها مش موجودة على رحّال. The page you are looking for is not on Rahhal.">
 <meta property="og:url" content="https://thanaweya-bsata.github.io/rahhal/">
 <meta name="theme-color" content="#0e6b73">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b73'/%3E%3Cpath d='M14 40l36-14-14 34-6-14z' fill='%23f4d9a8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+
 
 </head>
 <body>
@@ -26,6 +29,7 @@
       <a href="#flights">رحلات</a><a href="#hotels">فنادق</a><a href="#destinations">وجهات</a><a href="#faq">أسئلة</a><a href="privacy.html">الخصوصية</a>
     </nav>
     <a class="btn" href="index.html#hotels">ابحث عن فندق</a>
+    <a class="btn" href="index-en.html" onclick="try{localStorage.setItem('lang','en')}catch(e){}" hreflang="en" lang="en">EN</a>
   </div>
   <div class="bar" style="padding-top:0">
     <form onsubmit="return siteSearch(event)" style="display:flex;gap:8px;flex:1;align-items:center">
@@ -35,22 +39,32 @@
     <span id="search-hint" class="small" style="color:#b91c1c"></span>
   </div>
 </header>
-
+<div id="nf-ar">
 <main>
 <div class="wrap">
   <h1>الصفحة مش موجودة</h1>
   <p>اللينك اللي فتحته مش موجود على الموقع. تقدر ترجع للرئيسية أو تبدأ من الوجهات.</p>
   <p><a class="btn" href="index.html">الرئيسية</a></p>
   <h2>وجهات</h2>
-  <div class="cards">
-<a class="card" href="index.html#destinations"><span class="tag">الخليج</span><h3>دبي والرياض وجدة</h3><p>أقرب وجهة لمصري.</p></a>
-<a class="card" href="index.html#destinations"><span class="tag">تركيا</span><h3>إسطنبول وأنطاليا</h3><p>رحلات مباشرة قصيرة.</p></a>
-<a class="card" href="index.html#destinations"><span class="tag">أوروبا</span><h3>باريس وروما وأثينا</h3><p>تأشيرة شنغن لمعظم الدول.</p></a>
-<a class="card" href="index.html#destinations"><span class="tag">آسيا</span><h3>بانكوك وكوالالمبور</h3><p>أرخص في المعيشة.</p></a>
-</div>
+  <div class="cards"><a class="card" href="index.html#destinations"><span class="tag">الخليج</span><h3>دبي والرياض وجدة</h3><p>أقرب وجهة لمصري.</p></a><a class="card" href="index.html#destinations"><span class="tag">تركيا</span><h3>إسطنبول وأنطاليا</h3><p>رحلات مباشرة قصيرة.</p></a><a class="card" href="index.html#destinations"><span class="tag">أوروبا</span><h3>باريس وروما وأثينا</h3><p>تأشيرة شنغن لمعظم الدول.</p></a><a class="card" href="index.html#destinations"><span class="tag">آسيا</span><h3>بانكوك وكوالالمبور</h3><p>أرخص في المعيشة.</p></a></div>
 </div>
 </main>
-
+</div><div id="nf-en" hidden>
+<main>
+<div class="wrap" dir="ltr" lang="en">
+  <h1>Page not found</h1>
+  <p>The link you opened does not exist on this site. Go back to the home page or start from the destinations.</p>
+  <p><a class="btn" href="index-en.html">Home</a></p>
+  <h2>Destinations</h2>
+  <div class="cards">
+    <a class="card" href="index-en.html#destinations"><h3>Gulf</h3><p>Dubai, Riyadh and Jeddah</p><span>Closest destination from Egypt.</span></a>
+    <a class="card" href="index-en.html#destinations"><h3>Türkiye</h3><p>Istanbul and Antalya</p><span>Short direct flights.</span></a>
+    <a class="card" href="index-en.html#destinations"><h3>Europe</h3><p>Paris, Rome and Athens</p><span>Schengen visa for most countries.</span></a>
+    <a class="card" href="index-en.html#destinations"><h3>Asia</h3><p>Bangkok and Kuala Lumpur</p><span>Cheapest cost of living.</span></a>
+  </div>
+</div>
+</main>
+</div><script>(function(){try{var s=localStorage.getItem('lang');var l=(s||navigator.language||'').toLowerCase();var en=l.indexOf('ar')!==0;var a=document.getElementById('nf-ar'),e=document.getElementById('nf-en');if(en){a.hidden=true;e.hidden=false;document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='Page not found | " + BRAND + "';}else{a.hidden=false;e.hidden=true;}}catch(x){}})();</script>
 
 <div class="wrap" id="site-tools">
   <div class="module" id="qa-box">
