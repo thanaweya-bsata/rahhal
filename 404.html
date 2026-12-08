@@ -132,7 +132,7 @@
         var kw=norm(KB[i].k[k]);
         if(!kw) continue;
         if(nq.indexOf(kw)>=0) sc+=kw.length;
-        else if(nq.length>3&&kw.length>3&&lev(nq,kw)<=1) sc+=2;
+        else if(nq.length>3&&kw.length>3&&lev(nq,kw)<=(kw.length>=5?2:1)) sc+=2;
       }
       if(sc>bestScore){bestScore=sc;best=KB[i];}
     }
