@@ -53,9 +53,61 @@
 <a class="card" href="asia.html"><span class="tag">آسيا</span><h3>بانكوك وكوالالمبور وبالي</h3><p>أحسن قيمة مقابل السعر في آسيا، خصوصًا بره المواسم.</p></a>
 </div>
 
-  <div class="module">
-    <h3>مربع البحث</h3>
-    <p>مكان البحث المباشر في الفنادق محجوز هنا، وهيتفعّل بعد اختيار برنامج الشراكة واعتماده. لحد ساعتها الصفحة بتشرح طريقة الاختيار.</p>
+  <div class="module" id="hotel-search">
+    <h3>ابحث عن فندق</h3>
+    <p>اختار المدينة والتواريخ، والبحث بيفتحلك صفحة فنادق المدينة على Booking.com بالسعر والتواريخ جاهزة. اللينك من غير كود عمولة، وإحنا مش بناخد حاجة من أي حجز.</p>
+    <form id="hs-form" onsubmit="return hsGo(event)" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end;margin-top:12px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">المدينة
+        <select id="hs-city" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff">
+          <option value="ae/dubai">دبي</option>
+          <option value="ae/abu-dhabi">أبوظبي</option>
+          <option value="sa/riyadh">الرياض</option>
+          <option value="sa/jeddah">جدة</option>
+          <option value="tr/istanbul">إسطنبول</option>
+          <option value="tr/antalya">أنطاليا</option>
+          <option value="tr/trabzon">طرابزون</option>
+          <option value="fr/paris">باريس</option>
+          <option value="it/rome">روما</option>
+          <option value="gr/athens">أثينا</option>
+          <option value="gb/london">لندن</option>
+          <option value="th/bangkok">بانكوك</option>
+          <option value="my/kuala-lumpur">كوالالمبور</option>
+          <option value="id/bali">بالي</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">تاريخ الوصول
+        <input id="hs-in" type="date" required style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">تاريخ المغادرة
+        <input id="hs-out" type="date" required style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">عدد الضيوف
+        <select id="hs-adults" style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff">
+          <option>1</option><option selected>2</option><option>3</option><option>4</option>
+        </select>
+      </label>
+      <button type="submit" style="padding:12px 18px;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer">ابحث عن فندق</button>
+    </form>
+    <p class="note" id="hs-note">الأسعار والشروط بتظهر على Booking.com نفسه، وهو المصدر الوحيد للسعر النهائي.</p>
+    <script>
+    (function(){
+      function d(off){var t=new Date();t.setDate(t.getDate()+off);return t.toISOString().slice(0,10);}
+      var i=document.getElementById('hs-in'), o=document.getElementById('hs-out');
+      if(i&&o){i.value=d(30);o.value=d(33);}
+    })();
+    function hsGo(e){
+      e.preventDefault();
+      var city=document.getElementById('hs-city').value,
+          ci=document.getElementById('hs-in').value,
+          co=document.getElementById('hs-out').value,
+          ad=document.getElementById('hs-adults').value,
+          note=document.getElementById('hs-note');
+      if(!ci||!co||co<=ci){note.textContent='تاريخ المغادرة لازم يكون بعد الوصول.';return false;}
+      var u='https://www.booking.com/city/'+city+'.html?checkin='+ci+'&checkout='+co+'&group_adults='+ad+'&no_rooms=1&selected_currency=USD';
+      window.open(u,'_blank','noopener');
+      return false;
+    }
+    </script>
   </div>
 
   <h2>أسئلة سريعة</h2>
