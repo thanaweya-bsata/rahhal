@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy | رحّال</title>
+<meta name="description" content="Rahhal privacy policy: no accounts, no forms, no analytics, and how cookies and booking links are handled.">
+
+<link rel="canonical" href="https://thanaweya-bsata.github.io/rahhal/privacy-en.html">
+<link rel="alternate" hreflang="ar" href="https://thanaweya-bsata.github.io/rahhal/privacy.html">
+<link rel="alternate" hreflang="en" href="https://thanaweya-bsata.github.io/rahhal/privacy-en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="رحّال">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Privacy policy | رحّال">
+<meta property="og:description" content="Rahhal privacy policy: no accounts, no forms, no analytics, and how cookies and booking links are handled.">
+<meta property="og:url" content="https://thanaweya-bsata.github.io/rahhal/privacy-en.html">
+<meta name="theme-color" content="#0e6b73">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b73'/%3E%3Cpath d='M14 40l36-14-14 34-6-14z' fill='%23f4d9a8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>(function(){try{var s=localStorage.getItem('lang');if(s==='ar'){location.replace('privacy.html');}}catch(e){}})();</script>
+
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index-en.html"><span class="dot">R</span><b>رحّال</b></a>
+    <nav class="top">
+      <a href="#flights">Flights</a><a href="#hotels">Hotels</a><a href="#destinations">Destinations</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a>
+    </nav>
+    <a class="btn" href="index-en.html#hotels">Find a hotel</a>
+    <a class="btn" href="privacy.html" onclick="try{localStorage.setItem('lang','ar')}catch(e){}" hreflang="ar" lang="ar">عربي</a>
+  </div>
+  <div class="bar" style="padding-top:0">
+    <form onsubmit="return siteSearch(event)" style="display:flex;gap:8px;flex:1;align-items:center">
+      <input id="search-in" type="text" placeholder="Search a destination: Dubai, Istanbul, Paris…" aria-label="Search destination" style="flex:1;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" autocomplete="off">
+      <button type="submit" style="padding:9px 14px;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer">Search</button>
+    </form>
+    <span id="search-hint" class="small" style="color:#b91c1c"></span>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="index-en.html">Home</a> / <span>Privacy policy</span></p>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated: 8 December 2026</p>
+  <p>This page explains what happens to your data when you visit رحّال, based on what the site actually does today.</p>
+
+  <h2>No accounts, no forms</h2>
+  <p>There is no sign-up, no account and no form that collects personal data. Nothing asks for your name or email to browse.</p>
+
+  <h2>Cookies</h2>
+  <p>The site itself sets no cookies of its own. When you book on a partner site, that partner uses its own cookies to recognise that you came from here and to attribute the booking. That happens on the partner's site under the partner's policy.</p>
+
+  <h2>Analytics</h2>
+  <p>No visitor analytics are installed right now. If one is added later, this page will be updated before it goes live.</p>
+
+  <h2>Links to other sites</h2>
+  <p>This site links to booking sites, airlines and hotels. We are not responsible for their privacy policy or content; read their policy before you enter your details.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the policy changes, the date above is updated and the page stays at the same link.</p>
+</div>
+</main>
+
+
+<div class="wrap" id="site-tools">
+  <div class="module" id="qa-box">
+    <h3>Ask about anything on this page</h3>
+    <p>Type your question in English or Arabic. The assistant answers only from what this page says.</p>
+    <form id="qa-form" onsubmit="return qaAsk(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <input id="qa-in" type="text" placeholder="e.g. is baggage included?" style="flex:1 1 240px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" autocomplete="off">
+      <button type="submit" style="padding:11px 18px;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer">Ask</button>
+    </form>
+    <div id="qa-out" aria-live="polite" style="margin-top:12px;font-size:15px;line-height:1.9"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var DEST=[["Dubai","dubai","index-en.html#destinations"],["Abu Dhabi","abu dhabi","index-en.html#destinations"],["Riyadh","riyadh","index-en.html#destinations"],["Jeddah","jeddah","index-en.html#destinations"],["Istanbul","istanbul","index-en.html#destinations"],["Antalya","antalya","index-en.html#destinations"],["Trabzon","trabzon","index-en.html#destinations"],["Paris","paris","index-en.html#destinations"],["Rome","rome","index-en.html#destinations"],["Athens","athens","index-en.html#destinations"],["London","london","index-en.html#destinations"],["Bangkok","bangkok","index-en.html#destinations"],["Kuala Lumpur","kuala lumpur","index-en.html#destinations"],["Bali","bali","index-en.html#destinations"],["Gulf","gulf","index-en.html#destinations"],["Turkey","turkey","index-en.html#destinations"],["Europe","europe","index-en.html#destinations"],["Asia","asia","index-en.html#destinations"],["hotels","hotels","index-en.html#hotels"],["flights","flights","index-en.html#flights"]];
+  var KB=[
+    {k:["baggage","luggage","bag","suitcase","شنطة"],a:"Baggage is not always included. The cheapest fare usually has no checked bag, so compare the price after adding one. Check the fare details before paying."},
+    {k:["cancel","cancellation","refund","change","الغاء"],a:"The cheapest tickets are usually non-refundable and hard to change. Cancellation terms appear before payment on the booking site."},
+    {k:["transit","stop","stops","layover","ترانزيت"],a:"A long layover can save money, but add the waiting time and the cost of a lounge or hotel. Very short connections risk a missed flight."},
+    {k:["early","when to book","how early","advance"],a:"For long-haul and high season, booking 6-8 weeks ahead is often cheaper than the last two weeks. There is no guaranteed rule; comparing at booking time decides."},
+    {k:["visa","entry","passport","فيزا"],a:"Visa rules depend on your nationality and destination and change often. Check the destination embassy or foreign ministry before booking. This page is not a substitute for the official source."},
+    {k:["cheap","cheapest","season","when to travel","ارخص"],a:"Cheaper times are usually outside school holidays and peak season, and midweek is often cheaper than weekends. Prices move daily, so compare at booking time."},
+    {k:["tax","taxes","fees","resort fee","ضريبة"],a:"Many cities add a city tax or resort fee payable at the hotel, outside the displayed price. Check the final price at checkout."},
+    {k:["card","payment","pay","بطاقة"],a:"Most booking sites require a card to guarantee the booking even when you pay at the hotel. We never take payment details on this site."},
+    {k:["price","prices","where do prices come from","سعر"],a:"Prices come live from Kiwi.com in the flight search and from Booking.com in the hotel search. We never write prices ourselves."},
+    {k:["dollar","usd","egp","exchange","جنيه"],a:"Flight results are in US dollars. The exchange line on this page pulls the live USD rate from open.er-api.com as an estimate; your bank may differ."},
+    {k:["airport","airports","مطار"],a:"Several cities have more than one airport (London and Istanbul for example). A distant airport means extra transfer time and cost, so compare airports before picking the cheapest."},
+    {k:["hotel","hotels","فندق"],a:"Before booking a hotel check: are taxes and fees included, the cancellation deadline, the location versus transport, and reviews from the last three months. The hotel form opens the city page on Booking.com with your dates."},
+    {k:["airline","which airline","company","شركة"],a:"The airline name and the price appear in the Kiwi.com search results after you pick your route and dates. Our table does not invent airline names."}
+  ];
+  function norm(t){
+    return (t||"").toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+      .replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g," ").trim();
+  }
+  function lev(a,b){
+    if(Math.abs(a.length-b.length)>2) return 9;
+    var m=a.length,n=b.length,prev=[],cur=[],i,j;
+    for(j=0;j<=n;j++) prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur[0]=i;
+      for(j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); }
+      prev=cur.slice();
+    }
+    return prev[n];
+  }
+  function findDest(q){
+    var nq=norm(q); if(!nq) return null;
+    for(var i=0;i<DEST.length;i++){
+      var en=norm(DEST[i][0]);
+      if(nq===en||en.indexOf(nq)===0) return DEST[i];
+    }
+    for(var j=0;j<DEST.length;j++){
+      var e2=norm(DEST[j][0]);
+      if(nq.length>3&&lev(nq,e2)<=2) return DEST[j];
+    }
+    return null;
+  }
+  window.siteSearch=function(e){
+    e.preventDefault();
+    var q=document.getElementById("search-in").value, d=findDest(q);
+    if(d){location.href=d[2];return false;}
+    var out=document.getElementById("search-hint");
+    if(out){out.textContent="Destination not found. Try: Dubai, Istanbul, Paris, Bangkok.";}
+    return false;
+  };
+  window.qaAsk=function(e){
+    e.preventDefault();
+    var q=document.getElementById("qa-in").value, out=document.getElementById("qa-out");
+    if(!q||!q.trim()){out.innerHTML="";return false;}
+    var nq=norm(q), best=null, bestScore=0;
+    for(var i=0;i<KB.length;i++){
+      var sc=0;
+      for(var k=0;k<KB[i].k.length;k++){
+        var kw=norm(KB[i].k[k]); if(!kw) continue;
+        if(nq.indexOf(kw)>=0) sc+=kw.length;
+        else if(nq.length>3&&kw.length>3&&lev(nq,kw)<=(kw.length>=5?2:1)) sc+=2;
+      }
+      if(sc>bestScore){bestScore=sc;best=KB[i];}
+    }
+    var d=findDest(q), html="";
+    if(best&&bestScore>=2){ html="<p>"+best.a+"</p>"; }
+    else if(d){ html='<p>Destination page: <a href="'+d[2]+'">'+d[0]+'</a>.</p>'; }
+    else { html="<p>I could not find that answer in this page. Try asking about baggage, cancellation, transit, visa, exchange rates or hotels.</p>"; }
+    out.innerHTML=html;
+    return false;
+  };
+})();
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>رحّال</h3>
+        <p>Flight and hotel comparison for travellers from Egypt and the Gulf, with practical information before you book.</p>
+      </div>
+      <div>
+        <h3>Destinations</h3>
+        <p><a href="index-en.html#destinations">Gulf</a><br><a href="index-en.html#destinations">Türkiye</a><br><a href="index-en.html#destinations">Europe</a><br><a href="index-en.html#destinations">Asia</a></p>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <p><a href="index-en.html#flights">Flights</a><br><a href="index-en.html#hotels">Hotels</a><br><a href="index-en.html#faq">FAQ</a><br><a href="privacy-en.html">Privacy policy</a></p>
+      </div>
+    </div>
+    <p class="disc">Disclosure: the hotel search is currently a direct link with no affiliate code. Flight search runs through the Kiwi.com partner programme, so we may earn a commission if you book from its results. The commission comes from the partner and never raises your price.</p>
+    <p class="small">© 2026 رحّال. Prices, schedules and visa rules change; always check the booking site or the embassy before you pay.</p>
+  </div>
+</footer>
+</body>
+</html>
