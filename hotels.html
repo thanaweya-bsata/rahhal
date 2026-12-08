@@ -95,12 +95,17 @@
       </label>
       <button type="submit" style="padding:12px 18px;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:700;cursor:pointer">ابحث عن فندق</button>
     </form>
+    <p class="small" id="hs-dates" style="margin-top:10px;color:#0f766e;font-weight:700"></p>
     <p class="note" id="hs-note">الأسعار والشروط بتظهر على Booking.com نفسه، وهو المصدر الوحيد للسعر النهائي.</p>
     <script>
     (function(){
       function d(off){var t=new Date();t.setDate(t.getDate()+off);return t.toISOString().slice(0,10);}
       var i=document.getElementById('hs-in'), o=document.getElementById('hs-out');
       if(i&&o){i.value=d(30);o.value=d(37);}
+      function fmt(v){try{return new Date(v+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return v;}}
+      function show(){var l=document.getElementById('hs-dates'); if(!l) return;
+        if(i.value&&o.value){l.textContent='الوصول: '+fmt(i.value)+' — المغادرة: '+fmt(o.value);} else {l.textContent='';}}
+      if(i&&o){i.addEventListener('change',show);o.addEventListener('change',show);show();}
     })();
     function hsGo(e){
       e.preventDefault();
@@ -243,4 +248,4 @@
   </div>
 </footer>
 </body>
-                                                                                                                                                                              </html>
+      </html>
