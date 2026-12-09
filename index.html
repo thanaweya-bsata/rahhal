@@ -49,9 +49,9 @@
     <h2>رحلات من القاهرة</h2>
     <div class="module" id="flights-form">
       <div id="tp-widget-holder">
-        <script async src="https://tpemb.com/content?promo_id=3414&amp;campaign_id=111&amp;trs=613761&amp;shmarker=818949&amp;locale=ar&amp;currency=usd&amp;powered_by=true&amp;primary_color=0f766e&amp;form_background_color=ffffff&amp;default_origin=CAI&amp;from=CAI" charset="utf-8"></script>
+        <script async src="https://tpemb.com/content?promo_id=3414&amp;campaign_id=111&amp;trs=613761&amp;shmarker=818949&amp;locale=ar&amp;currency=egp&amp;powered_by=true&amp;primary_color=0f766e&amp;form_background_color=ffffff&amp;default_origin=CAI&amp;from=CAI" charset="utf-8"></script>
       </div>
-      <p class="note" id="fx-line">الأسعار جوه نتائج Kiwi بالدولار. سعر الدولار النهاردة: <b id="fx-egp">—</b> جنيه (سعر صرف لحظي من open.er-api.com، تقديري).</p>
+      <p class="note" id="fx-line">الأسعار جوه نتائج Kiwi بالجنيه المصري. ولو لقيت سعر بالدولار، سعر الدولار النهاردة: <b id="fx-egp">—</b> جنيه (سعر صرف لحظي من open.er-api.com، تقديري).</p>
       <script>
       (function(){var el=document.getElementById('fx-egp'),line=document.getElementById('fx-line');
       fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(j){
@@ -144,7 +144,7 @@ function hsGo(e){
       ad=document.getElementById('hs-adults').value,
       note=document.getElementById('hs-note');
   if(!ci||!co||co<=ci){alert('تاريخ المغادرة لازم يكون بعد الوصول.');return false;}
-  var u='https://www.booking.com/city/'+city+'.html?checkin='+ci+'&checkout='+co+'&group_adults='+ad+'&no_rooms=1&selected_currency=USD';
+  var u='https://www.booking.com/city/'+city+'.html?checkin='+ci+'&checkout='+co+'&group_adults='+ad+'&no_rooms=1&selected_currency=EGP';
   window.open(u,'_blank','noopener');
   return false;
 }
@@ -175,7 +175,7 @@ function hsGo(e){
     {k:["ضريبة","ضرايب","tax","رسوم","resort fee"],a:"في مدن كتير فيه ضريبة مدينة أو رسوم بتتحسب في الفندق نفسه ومش داخلة في السعر المعروض. راجع السعر النهائي في خطوة الدفع."},
     {k:["بطاقة","دفع","payment","card","pay"],a:"معظم مواقع الحجز بتطلب بطاقة لضمان الحجز حتى لو الدفع في الفندق. إحنا مش بناخد أي بيانات دفع على الموقع ده."},
     {k:["سعر","اسعار","أسعار","price","من فين الاسعار"],a:"الأسعار اللي بتشوفها جاية لايف من ودجت Kiwi.com على صفحة الرحلات، ومن Booking.com في فورم الفنادق. إحنا مش بنكتب أسعار بإيدينا."},
-    {k:["دولار","جنيه","تحويل","exchange","egp"],a:"أسعار الودجت بالدولار، وسطر سعر الصرف على صفحة الرحلات بيجيب سعر الدولار مقابل الجنيه لحظيًا من open.er-api.com. الرقم تقديري وممكن يختلف عن سعر البنك."},
+    {k:["دولار","جنيه","تحويل","exchange","egp"],a:"أسعار الودجت بالجنيه المصري، ولو ظهر سعر بالدولار سطر سعر الصرف بيجيب سعر الدولار مقابل الجنيه لحظيًا من open.er-api.com. الرقم تقديري وممكن يختلف عن سعر البنك."},
     {k:["مطار","airport","مطارين"],a:"مدن كتير ليها أكتر من مطار (لندن وإسطنبول مثلًا). المطار البعيد معناه مشوار وفلوس مواصلات، فقارن المطار قبل ما تختار الأرخص."},
     {k:["فندق","hotel","فنادق"],a:"قبل ما تحجز فندق راجع: هل الضرايب والرسوم داخلة، سياسة الإلغاء بالتاريخ، موقع الفندق من المواصلات، وتقييمات آخر ٣ شهور. فورم البحث في صفحة الفنادق بيوديك لصفحة المدينة على Booking.com بتواريخك."}
   ];
